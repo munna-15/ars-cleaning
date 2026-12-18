@@ -30,7 +30,9 @@ export const site = {
     { label: "Gallery", href: "#gallery" }, { label: "Contact", href: "#contact" },
   ],
   cta: { book: "Book Now!", quote: "Get a Free Quote", href: "#contact" },
-  logo: img("logo.svg", "AR’S Luxurie Cleaning logo", 240, 240),
+  logo: img("logo.svg", "AR’S Luxurie Cleaning logo", 640, 200),
+  brand: { monogram: "AR", line1: "AR’S LUXURIE", line2: "CLEANING" },
+  mark: img("mark.svg", "AR’S Luxurie Cleaning monogram", 240, 240),
   hero: {
     eyebrow: "Homes, Offices & Government Buildings",
     title: "Luxury Cleaning Services in Kansas City",

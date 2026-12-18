@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { FaEnvelope, FaFacebook, FaInstagram, FaPhone, FaTiktok } from "react-icons/fa6";
 import { site } from "@/config/site.config";
-import { Button, Photo } from "./ui";
+import { Button, Logo } from "./ui";
 
 const icons = { instagram: FaInstagram, facebook: FaFacebook, tiktok: FaTiktok };
 const link = "text-white/75 transition hover:text-accent";
@@ -20,7 +20,7 @@ export function Footer() {
       <div className="wrap">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_1fr_1.2fr]">
           <div>
-            <Photo {...site.logo} className="size-28 rounded-full" />
+            <Logo />
             <p className="mt-5 text-xl font-bold">{site.name}</p>
             <p className="mt-2 text-white/75">{f.tagline}</p>
             <ul className="mt-6 flex gap-3">
