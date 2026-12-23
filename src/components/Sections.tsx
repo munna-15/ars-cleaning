@@ -22,14 +22,15 @@ function Hero() {
   const h = site.hero;
   return (
     <section className="relative isolate flex min-h-[max(42rem,calc(100svh-3.5rem))] flex-col text-white sm:min-h-[calc(100svh-3.5rem)]">
-      <Photo {...h.image} priority className="!absolute inset-0 -z-20" />
+      <Photo {...h.image} priority className="!absolute inset-0 -z-20 [&_img]:object-[78%_center] sm:[&_img]:object-center" />
       <div className="absolute inset-0 -z-10 bg-linear-to-t from-overlay/90 via-overlay/40 to-overlay/5 sm:bg-none sm:bg-overlay/50" />
+      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-overlay/70 to-transparent" />
       <div className="wrap flex grow flex-col justify-end pb-9 pt-28 sm:pb-1 sm:pt-[clamp(7rem,17vh,10rem)]">
         <span aria-hidden className="mb-5 block h-1 w-12 rounded-full bg-accent sm:hidden" />
         <p className="mb-3 text-xs font-bold uppercase tracking-[.2em] text-white/85 sm:mb-4 sm:text-base sm:normal-case sm:tracking-[.25em] sm:text-white">{h.eyebrow}</p>
-        <h1 className="max-w-4xl text-[2.5rem] leading-[1.1] sm:text-[clamp(2.25rem,min(5.5vw,8vh),4.5rem)] sm:leading-[1.2]">{h.title}</h1>
+        <h1 className="max-w-4xl text-balance text-[clamp(1.75rem,8.5vw,2.5rem)] leading-[1.15] sm:text-[clamp(2.25rem,min(5.5vw,8vh),4.5rem)] sm:leading-[1.2]">{h.title}</h1>
         <hr className="my-[2.5vh] hidden w-80 max-w-full border-white sm:block" />
-        <Button href={site.cta.href} arrow className="mt-7 w-full justify-between text-lg sm:mt-0 sm:w-auto sm:self-start sm:justify-center sm:text-xl lg:text-2xl">{site.cta.quote}</Button>
+        <Button href={site.cta.href} variant="accent" arrow className="mt-7 w-full justify-between text-lg sm:mt-0 sm:w-auto sm:self-start sm:justify-center sm:text-xl lg:text-2xl">{site.cta.quote}</Button>
         <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-1 text-sm text-white/85 sm:hidden">{h.badges.map((b) => <li key={b} className="whitespace-nowrap"><span aria-hidden className="mr-2 text-accent">✓</span>{b}</li>)}</ul>
         <ul className="mt-[clamp(2rem,10vh,7rem)] hidden flex-wrap gap-3 sm:flex">
           {h.badges.map((b) => (
