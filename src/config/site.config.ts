@@ -21,7 +21,7 @@ export const site = {
   map: { title: "Areas We Serve", text: "We are based in Lee’s Summit. Check whether your property falls within our reach.", query: "Lee's Summit, MO", zoom: 10 },
   theme: {
     fonts: { display: "madeforDisplay", body: "madeforText" } as const,
-    colors: { bg: "#FFFFFF", surface: "#EEF8F8", text: "#244C6F", muted: "#66707A", primary: "#244C6F", accent: "#5DC4C1", book: "#34B507", border: "#D5E3E8", overlay: "#14202B" },
+    colors: { bg: "#FFF6EE", surface: "#FDDDC0", text: "#35124A", muted: "#6A5272", primary: "#35124A", accent: "#D6127F", book: "#0B7A70", border: "#F4CBAA", overlay: "#220A30" },
   },
   order: ["hero", "ticker", "features", "solutions", "standard", "results", "faq", "map", "contact", "cta"] as SectionId[],
   footer: { tagline: "Luxury care for every space.", linksTitle: "Explore", servicesTitle: "Services", contactTitle: "Contact", },
@@ -30,14 +30,14 @@ export const site = {
     { label: "Gallery", href: "#gallery" }, { label: "Contact", href: "#contact" },
   ],
   cta: { book: "Book Now!", quote: "Get a Free Quote", href: "#contact" },
-  logo: img("logo.svg", "AR’S Luxurie Cleaning logo", 640, 200),
+  logo: img("logo.png", "AR’S Luxurie Cleaning logo", 322, 340),
   brand: { monogram: "AR", line1: "AR’S LUXURIE", line2: "CLEANING" },
-  mark: img("mark.svg", "AR’S Luxurie Cleaning monogram", 240, 240),
+  mark: img("mark.png", "AR’S Luxurie Cleaning mark", 240, 240),
   hero: {
     eyebrow: "Homes, Offices & Government Buildings",
     title: "Luxury Cleaning Services in Kansas City",
     badges: ["Free Estimates", "Flexible Scheduling", "Detail-Focused"],
-    image: img("hero.jpg", "Kansas City skyline", 1920, 1000),
+    image: img("hero.png", "Kansas City skyline", 1920, 1000),
   },
   ticker: ["Deep Cleaning", "Weekly, Biweekly & Monthly Maintenance", "Move-In / Move-Out", "Post-Construction", "Facility Cleaning"],
   features: [

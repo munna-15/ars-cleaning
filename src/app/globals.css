@@ -12,7 +12,7 @@ section[id] { scroll-margin-top: 1rem; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .wrap { width: min(100% - 2.5rem, 104rem); margin-inline: auto; padding-inline: clamp(0rem, 3vw, 3rem); }
 .blob { border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%; }
-.shadow-soft { box-shadow: 0 3px 12px rgb(0 0 0 / .28); }
+.shadow-soft { box-shadow: 0 3px 12px rgb(53 18 74 / .24); }
 .ticker { animation: ticker 28s linear infinite; }
 .ticker:hover { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%); } }
