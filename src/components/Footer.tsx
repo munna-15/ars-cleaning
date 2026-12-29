@@ -8,7 +8,7 @@ const link = "text-white/75 transition hover:text-accent";
 const Column = ({ title, children }: { title: string; children: ReactNode }) => (
   <div>
     <h2 className="!text-lg">{title}</h2>
-    <span aria-hidden className="mb-5 mt-3 block h-0.5 w-10 bg-accent" />
+    <span aria-hidden className="mx-auto mb-5 mt-3 block h-0.5 w-10 bg-accent sm:mx-0" />
     <ul className="space-y-3">{children}</ul>
   </div>
 );
@@ -16,10 +16,10 @@ const Column = ({ title, children }: { title: string; children: ReactNode }) => 
 export function Footer() {
   const f = site.footer;
   return (
-    <footer className="bg-linear-to-b from-primary from-30% to-overlay pb-28 pt-14 text-white sm:pb-8">
+    <footer className="bg-linear-to-b from-primary from-30% to-overlay pb-28 pt-14 text-center text-white sm:pb-8 sm:text-left">
       <div className="wrap">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_.7fr_1fr_1.2fr]">
-          <div>
+          <div className="flex flex-col items-center sm:items-start">
             <Logo />
             <p className="mt-5 text-xl font-bold">{site.name}</p>
             <p className="mt-2 text-white/75">{f.tagline}</p>
@@ -32,8 +32,8 @@ export function Footer() {
           </nav>
           <Column title={f.servicesTitle}>{site.services.items.map((s) => <li key={s.title}><a className={link} href="#services">{s.title}</a></li>)}</Column>
           <Column title={f.contactTitle}>
-            <li className="flex gap-3"><FaPhone aria-hidden className="mt-1 shrink-0 text-accent" /><a className={link} href={`tel:${site.phone.replace(/\D/g, "")}`}>{site.phone}</a></li>
-            <li className="flex gap-3"><FaEnvelope aria-hidden className="mt-1 shrink-0 text-accent" /><a className={`${link} break-all`} href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li className="flex justify-center gap-3 sm:justify-start"><FaPhone aria-hidden className="mt-1 shrink-0 text-accent" /><a className={link} href={`tel:${site.phone.replace(/\D/g, "")}`}>{site.phone}</a></li>
+            <li className="flex justify-center gap-3 sm:justify-start"><FaEnvelope aria-hidden className="mt-1 shrink-0 text-accent" /><a className={`${link} break-all`} href={`mailto:${site.email}`}>{site.email}</a></li>
             <li className="pt-3"><Button href={site.cta.href} variant="accent">{site.cta.quote}</Button></li>
           </Column>
         </div>

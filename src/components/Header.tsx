@@ -25,7 +25,7 @@ export function Header() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
     window.addEventListener("keydown", onKey);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [open]);
@@ -42,9 +42,9 @@ export function Header() {
           <button aria-label="Open menu" aria-expanded={open} aria-controls="drawer" onClick={() => setOpen(true)} className="shadow-soft grid size-12 place-items-center rounded-full bg-primary text-2xl text-white lg:hidden"><FiMenu aria-hidden /></button>
         </div>
       </header>
-      <div id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert={!open} className={`fixed inset-0 z-50 lg:hidden ${open ? "" : "pointer-events-none"}`}>
+      <div id="drawer" role="dialog" aria-modal="true" aria-label="Menu" inert={!open} className={`fixed inset-0 z-50 overflow-clip lg:hidden ${open ? "" : "pointer-events-none"}`}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-overlay/60 transition-opacity duration-300 motion-reduce:transition-none ${open ? "opacity-100" : "opacity-0"}`} />
-        <div className={`absolute inset-y-0 right-0 flex w-[min(22rem,86vw)] flex-col bg-primary p-6 text-white shadow-2xl transition-transform duration-300 motion-reduce:transition-none ${open ? "translate-x-0" : "translate-x-full"}`}>
+        <div className={`absolute inset-y-0 right-0 flex w-[min(22rem,86vw)] flex-col overflow-y-auto overscroll-contain bg-primary p-6 text-white shadow-2xl transition-transform duration-300 motion-reduce:transition-none ${open ? "translate-x-0" : "translate-x-full"}`}>
           <div className="flex items-center justify-between">
             <Logo />
             <button ref={closeRef} aria-label="Close menu" onClick={() => setOpen(false)} className="grid size-12 place-items-center rounded-full border border-white/30 text-2xl"><FiX aria-hidden /></button>

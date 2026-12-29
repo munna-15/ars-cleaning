@@ -15,15 +15,14 @@ export const site = {
   hours: "Flexible scheduling, including after-hours for offices and municipal buildings",
   social: [
     { icon: "instagram", label: "Instagram @arsluxuriecleaning", href: "https://instagram.com/arsluxuriecleaning" },
-    { icon: "facebook", label: "Facebook", href: "https://facebook.com" }, // replace with your page link
-    { icon: "tiktok", label: "TikTok", href: "https://tiktok.com" }, // replace or delete
+    { icon: "facebook", label: "Facebook", href: "https://facebook.com" }, // demo: replace with the page link
   ] as { icon: "instagram" | "facebook" | "tiktok"; label: string; href: string }[],
   map: { title: "Areas We Serve", text: "We are based in Lee’s Summit. Check whether your property falls within our reach.", query: "Lee's Summit, MO", zoom: 10 },
   theme: {
     fonts: { display: "madeforDisplay", body: "madeforText" } as const,
-    colors: { bg: "#FFF6EE", surface: "#FDDDC0", text: "#35124A", muted: "#6A5272", primary: "#35124A", accent: "#D6127F", book: "#0B7A70", border: "#F4CBAA", overlay: "#220A30" },
+    colors: { bg: "#FBF8F5", surface: "#F3EAE3", text: "#2F1C3A", muted: "#665A6B", primary: "#33203F", accent: "#9F3D6C", book: "#9F3D6C", border: "#E5D8CF", overlay: "#1D1224" },
   },
-  order: ["hero", "ticker", "features", "solutions", "standard", "results", "faq", "map", "contact", "cta"] as SectionId[],
+  order: ["hero", "ticker", "features", "solutions", "standard", "results", "faq", "cta", "map", "contact"] as SectionId[],
   footer: { tagline: "Luxury care for every space.", linksTitle: "Explore", servicesTitle: "Services", contactTitle: "Contact", },
   nav: [
     { label: "Home", href: "#top" }, { label: "About", href: "#about" }, { label: "Services", href: "#services" },
@@ -37,7 +36,7 @@ export const site = {
     eyebrow: "Homes, Offices & Government Buildings",
     title: "Luxury Cleaning Services in Kansas City",
     badges: ["Free Estimates", "Flexible Scheduling", "Detail-Focused"],
-    image: img("hero.png", "Kansas City skyline", 1920, 1000),
+    image: img("hero.jpeg", "Kansas City skyline", 1920, 1000),
   },
   ticker: ["Deep Cleaning", "Weekly, Biweekly & Monthly Maintenance", "Move-In / Move-Out", "Post-Construction", "Facility Cleaning"],
   features: [
@@ -60,7 +59,7 @@ export const site = {
     title: "Professional Cleaning Designed Around Your Schedule",
     text: "Whether you manage a city hall or a family home, we plan recurring, deep, move-in/move-out and post-construction cleaning around your property and expectations.",
     button: "Discover Our Services",
-    image: img("intro.jpg", "Detail cleaning in progress", 1000, 1000),
+    image: img("intro.jpeg", "Detail cleaning in progress", 1000, 1000),
   },
   standard: {
     title: "The Luxurie Standard: Elevated Care for Every Space",
@@ -68,23 +67,23 @@ export const site = {
       "Every property is different, so we agree on the scope and priorities with you before the work begins.",
       "Founder Aericka Randle built the company around consistency, discretion and close attention to detail.",
     ],
-    images: [img("about/1.jpg", "Freshly cleaned bedroom", 1200, 1200), img("about/2.jpg", "Spotless kitchen", 800, 640), img("about/3.jpg", "Sparkling bathroom", 800, 640)],
+    images: [img("about/1.jpeg", "Freshly cleaned bedroom", 1200, 1200), img("about/2.jpeg", "Spotless kitchen", 800, 640), img("about/3.jpeg", "Sparkling bathroom", 800, 640)],
   },
   services: {
     title: "Cleaning Services for Facilities and Homes",
     items: [
-      { title: "Commercial & Government Facilities", text: "City halls, municipal offices and administrative buildings, with after-hours scheduling.", image: img("services/1.jpg", "Municipal office lobby", 800, 600) },
-      { title: "Residential Deep Cleaning", text: "A top-to-bottom reset for kitchens, bathrooms, floors and detail areas.", image: img("services/2.jpg", "Deep cleaned living room", 800, 600) },
-      { title: "Standard Maintenance", text: "Weekly, biweekly or monthly visits that keep your space consistently fresh.", image: img("services/3.jpg", "Tidy home interior", 800, 600) },
-      { title: "Move-In / Move-Out", text: "Prepare a property for its next chapter, from cabinets to baseboards.", image: img("services/4.jpg", "Empty clean apartment", 800, 600) },
-      { title: "Post-Construction", text: "Removal of construction dust and residue so the finished space is ready to use.", image: img("services/5.jpg", "Newly renovated room", 800, 600) },
+      { title: "Commercial & Government Facilities", text: "City halls, municipal offices and administrative buildings, with after-hours scheduling.", image: img("services/1.jpeg", "Municipal office lobby", 800, 600) },
+      { title: "Residential Deep Cleaning", text: "A top-to-bottom reset for kitchens, bathrooms, floors and detail areas.", image: img("services/2.jpeg", "Deep cleaned living room", 800, 600) },
+      { title: "Standard Maintenance", text: "Weekly, biweekly or monthly visits that keep your space consistently fresh.", image: img("services/3.jpeg", "Tidy home interior", 800, 600) },
+      { title: "Move-In / Move-Out", text: "Prepare a property for its next chapter, from cabinets to baseboards.", image: img("services/4.jpeg", "Empty clean apartment", 800, 600) },
+      { title: "Post-Construction", text: "Removal of construction dust and residue so the finished space is ready to use.", image: img("services/5.jpeg", "Newly renovated room", 800, 600) },
     ],
   },
   results: {
     title: "Real Results: An Inside Look at Our Work",
     text: "From residential deep cleaning to facility maintenance, our work reflects the care and consistency behind our name.",
     button: "Request a Walkthrough",
-    images: [1, 2, 3].map((n) => img(`results/${n}.jpg`, `Cleaning result ${n}`, 700, 990)),
+    images: [1, 2, 3].map((n) => img(`results/${n}.jpeg`, `Cleaning result ${n}`, 700, 990)),
   },
   process: {
     title: "How We Work",
@@ -118,7 +117,7 @@ export const site = {
     title: "Ready for a Cleaner, More Elevated Space?",
     text: "Homeowners and procurement teams: tell us what you need and we will prepare a tailored estimate.",
     button: "Request Your Free Estimate",
-    image: img("cta.jpg", "City skyline at dusk", 1920, 900),
+    image: img("cta.jpeg", "City skyline at dusk", 1920, 900),
   },
   contact: {
     title: "Request a Quote",

@@ -82,7 +82,7 @@ function Features() {
         {site.features.map((f) => {
           const Icon = featureIcons[f.icon];
           return (
-            <li key={f.title} className={`flex flex-col items-center rounded-3xl px-7 py-10 text-center shadow-[0_2px_18px] shadow-accent/40 bg-bg transition duration-300 hover:-translate-y-1 hover:bg-primary hover:text-white`}>
+            <li key={f.title} className={`flex flex-col items-center rounded-3xl px-7 py-10 text-center shadow-[0_2px_18px] shadow-primary/10 bg-bg transition duration-300 hover:-translate-y-1 hover:bg-primary hover:text-white`}>
               <Icon aria-hidden className="size-14 text-accent" />
               <h2 className="mb-5 mt-8 !text-2xl xl:!text-3xl">{f.title}</h2>
               <p className="text-lg leading-relaxed">{f.text}</p>
@@ -105,11 +105,11 @@ function Solutions() {
         <hr className="mx-auto my-6 w-80 max-w-full border-line" />
         <p className="mx-auto max-w-4xl text-lg leading-loose text-muted">{s.text}</p>
       </div>
-      <div className="mt-16 grid gap-10 px-4 lg:grid-cols-2 lg:gap-24 lg:px-0">
+      <div className="wrap mt-16 grid gap-8 lg:grid-cols-2">
         {s.cards.map((c, i) => {
           const Icon = solutionIcons[c.icon];
           return (
-            <article key={c.title} className={`group shadow-soft flex flex-col rounded-[2.5rem] p-7 transition-transform duration-500 motion-reduce:transition-none md:p-12 ${i % 2 ? "lg:rounded-r-none lg:pr-[5vw] lg:hover:-translate-x-4" : "lg:rounded-l-none lg:pl-[5vw] lg:hover:translate-x-4"}`}>
+            <article key={c.title} className={`group shadow-soft flex flex-col rounded-[2.5rem] p-7 transition-transform duration-500 motion-reduce:transition-none md:p-12 hover:-translate-y-1`}>
               <div className="flex items-start justify-between">
                 <Icon aria-hidden className="size-28 text-accent transition-transform duration-500 group-hover:-translate-y-3" />
                 <span aria-hidden className={`grid size-20 place-items-center rounded-full text-5xl text-white transition-all duration-700 motion-reduce:transition-none md:size-24 bg-primary group-hover:bg-accent ${i % 2 ? "group-hover:-translate-x-4" : "group-hover:translate-x-4"}`}>
@@ -159,7 +159,7 @@ function Intro() {
 function Standard() {
   const s = site.standard, [a, b, c] = s.images;
   return (
-    <section id="about" className="wrap grid items-center gap-14 py-24 lg:grid-cols-2">
+    <section id="about" className="wrap grid grid-cols-1 items-center gap-14 py-24 lg:grid-cols-2">
       <Reveal className="order-2 lg:order-1">
         <Photo {...a} className="shadow-soft aspect-square w-4/5 rounded-3xl" />
         <div className="relative -mt-32 flex items-start justify-end">
@@ -202,11 +202,12 @@ function Services() {
 function Results() {
   const r = site.results, lift = ["lg:mt-48", "lg:mt-24", "lg:mt-0"];
   return (
-    <section id="gallery" className="wrap grid items-center gap-12 py-24 lg:grid-cols-[1fr_2fr]">
+    <section id="gallery" className="wrap grid grid-cols-1 items-center gap-12 py-24 lg:grid-cols-[1fr_2fr]">
       <div>
         <h2>{r.title}</h2>
         <p className="my-7 text-lg leading-loose">{r.text}</p>
         <Button href={site.cta.href} variant="accent" className="text-lg">{r.button}</Button>
+        <p className="mt-5 text-sm text-muted">Demo images. These will be replaced with photos of our work.</p>
       </div>
       <Reveal className="grid items-start gap-6 sm:grid-cols-3 lg:pb-12">
         {r.images.map((i, n) => <Photo key={i.src} {...i} className={`shadow-soft aspect-[7/10] rounded-2xl ${lift[n % 3]}`} />)}
@@ -266,7 +267,7 @@ function Cta() {
         <Photo {...c.image} className="!fixed inset-0" />
         <div className="absolute inset-0 bg-overlay/75" />
       </div>
-      <Wave base className="-top-0.5 h-16 rotate-180 -scale-x-100 text-bg md:h-32" />
+      <Wave base className="-top-0.5 h-16 rotate-180 -scale-x-100 text-surface md:h-32" />
       <div className="wrap !max-w-4xl py-32">
         <h2>{c.title}</h2>
         <p className="mx-auto my-6 max-w-3xl text-lg leading-relaxed">{c.text}</p>
@@ -298,22 +299,22 @@ function ServiceMap() {
 
 function Contact() {
   return (
-    <section id="contact" className="wrap grid gap-12 py-24 lg:grid-cols-2">
+    <section id="contact" className="wrap grid grid-cols-1 gap-12 py-24 lg:grid-cols-2">
       <div>
         <h2>{site.contact.title}</h2>
         <span aria-hidden className="my-6 block h-1 w-24 rounded-full bg-accent" />
         <p className="max-w-xl text-lg leading-relaxed text-muted">{site.contact.intro}</p>
-        <address className="mt-8 grid gap-4 not-italic">
+        <address className="mt-8 grid grid-cols-1 gap-4 not-italic">
           {[
             { Icon: FaPhone, label: site.contact.info.phone, value: site.phone, href: `tel:${site.phone.replace(/\D/g, "")}` },
             { Icon: FaEnvelope, label: site.contact.info.email, value: site.email, href: `mailto:${site.email}` },
             { Icon: FaClock, label: site.contact.info.hours, value: site.hours },
           ].map(({ Icon, label, value, href }) => (
-            <div key={label} className="group flex items-center gap-5 rounded-2xl border border-line bg-bg p-5 shadow-[0_2px_16px] shadow-accent/25 transition hover:-translate-y-0.5 hover:border-accent">
+            <div key={label} className="group flex items-center gap-5 rounded-2xl border border-line bg-bg p-5 shadow-[0_2px_16px] shadow-primary/10 transition hover:-translate-y-0.5 hover:border-accent">
               <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-full bg-primary text-xl text-white transition group-hover:bg-accent"><Icon /></span>
               <div className="min-w-0">
                 <p className="text-sm text-muted">{label}</p>
-                {href ? <a href={href} className="break-words text-lg font-bold hover:underline">{value}</a> : <p className="font-bold">{value}</p>}
+                {href ? <a href={href} className="break-all text-base font-bold hover:underline sm:text-lg">{value}</a> : <p className="font-bold">{value}</p>}
               </div>
             </div>
           ))}
